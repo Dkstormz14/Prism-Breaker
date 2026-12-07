@@ -2,15 +2,25 @@ using UnityEngine;
 
 public class BallMovement : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+   public new Rigidbody2D rigidbody2D { get; private set; }
+    public float speed = 500f;
+
+    private void Awake()
     {
-        
+        rigidbody2D = GetComponent<Rigidbody2D>();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Start()
     {
-        
+        Invoke(nameof(SetRandomTrajectory), 0.5f);
+    }
+    
+    private void SetRandomTrajectory()
+    {
+        Vector2 force = Vector2.zero;
+        force.x = Random.Range(-1f, 1f);
+        force.y = -1f;
+
+        this.rigidbody2D.AddForce(force.normalized * this.speed);
     }
 }
