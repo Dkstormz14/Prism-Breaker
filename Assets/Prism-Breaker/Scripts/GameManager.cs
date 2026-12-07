@@ -29,7 +29,7 @@ public class GameManager : MonoBehaviour
     {
         this.level = level;
         // Load the level scene here
-        SceneManager.LoadScene("Level" + level);
+        SceneManager.LoadScene("Level " + level);
         // Loads the next level scene based on the level number
     }
 

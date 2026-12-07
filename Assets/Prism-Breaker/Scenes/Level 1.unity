@@ -3052,6 +3052,7 @@ GameObject:
   - component: {fileID: 1811887744}
   - component: {fileID: 1811887743}
   - component: {fileID: 1811887742}
+  - component: {fileID: 1811887746}
   m_Layer: 0
   m_Name: Paddle
   m_TagString: Untagged
@@ -3117,10 +3118,10 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_Mass: 0.5
+  m_LinearDamping: 5
+  m_AngularDamping: 0
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -3131,7 +3132,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!212 &1811887744
 SpriteRenderer:
   serializedVersion: 2
@@ -3206,6 +3207,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1811887746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1811887741}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9cbbe408af1adc40a5acb7f7c162e1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Paddle
+  speed: 30
 --- !u!1001 &1831299007
 PrefabInstance:
   m_ObjectHideFlags: 0
