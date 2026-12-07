@@ -60,7 +60,6 @@ public class Paddle : MonoBehaviour
 
             Quaternion rotation = Quaternion.AngleAxis(newAngle, Vector3.forward);
             ball.rigidbody2D.linearVelocity = rotation * Vector3.up * ball.rigidbody2D.linearVelocity.magnitude;
-
         }
     }
 
