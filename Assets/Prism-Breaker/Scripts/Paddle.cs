@@ -34,9 +34,9 @@ public class Paddle : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = new Vector2(
-            direction.x * speed,
-            0f
-        );
+        if (this.direction != Vector2.zero)
+        {
+            rb.AddForce(this.direction * speed);
+        }
     }
 }

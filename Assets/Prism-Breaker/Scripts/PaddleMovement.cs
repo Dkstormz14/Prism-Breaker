@@ -1,55 +1,41 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PaddleMovement : MonoBehaviour
 {
-    Vector2 m_directionInput;
+    public new Rigidbody2D rigidbody { get; private set; }
+    public Vector2 direction { get; private set; }
+    public float speed = 30f;
 
+    private void Awake()
+    {
+        this.rigidbody = GetComponent<Rigidbody2D>();
+    }
 
-      void PlayerInput()
+    private void Update()
+    {
+        if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
         {
-      if (Input.GetKey(KeyCode.W))
-       {
-           m_directionInput = new Vector2(m_directionInput.x, 1);
-      }
-      else if (Input.GetKey(KeyCode.S))
-       {
-          m_directionInput = new Vector2(m_directionInput.x, -1);
-      }
-      else
-       {
-           m_directionInput = new Vector2(m_directionInput.x, 0);
-       }
-       if (Input.GetKey(KeyCode.A))
-       {
-          m_directionInput = new Vector2(-1, m_directionInput.y);
-       }
-       else if (Input.GetKey(KeyCode.D))
-      {
-          m_directionInput = new Vector2(1,m_directionInput.y);
+            this.direction = Vector2.left;
         }
-       else
-      {
-            m_directionInput = new Vector2(0, m_directionInput.y);
-      }
-     } 
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
+        else if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
+        {
+            this.direction = Vector2.right;
+        }
+        else
+        {
+            this.direction = Vector2.zero;
+        }
 
+        Debug.Log("Update running, direction: " + direction);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void FixedUpdate()
     {
-        // PlayerInput();
+        if (this.direction != Vector2.zero)
+        {
+            this.rigidbody.AddForce(this.direction * this.speed);
+        }
     }
-
-    public void OnMove(InputValue value)
-    {
-        m_directionInput = value.Get<Vector2>();
-    }
-
 }
 
