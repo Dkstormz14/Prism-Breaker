@@ -34,9 +34,15 @@ public class GameManager : MonoBehaviour
     public void LoadLevel(int level)
     {
         this.level = level;
-        // Load the level scene here
-        SceneManager.LoadScene("Level " + level);
-        // Loads the next level scene based on the level number
+
+        if (level > 2)
+        {
+            SceneManager.LoadScene("WinScreen");
+        }
+        else
+        {
+            SceneManager.LoadScene("Level" + level);
+        }
     }
 
     private void OnLevelLoaded(Scene scene, LoadSceneMode mode)
@@ -80,5 +86,22 @@ public class GameManager : MonoBehaviour
     public void Hit(Bricks bricks)
     {
         this.score += bricks.points;
+
+        if (IsLevelCleared())
+        {
+            LoadLevel(this.level + 1);
+        }
+    }
+
+    private bool IsLevelCleared()
+    {
+        for (int i = 0; i < this.bricks.Length; i++)
+        {
+            if (this.bricks[i].gameObject.activeInHierarchy && !this.bricks[i].unbreakable)
+            {
+                return false;
+            }
+        }
+        return true;
     }
 }
