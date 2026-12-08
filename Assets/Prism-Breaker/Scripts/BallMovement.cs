@@ -12,15 +12,18 @@ public class BallMovement : MonoBehaviour
 
     private void Start()
     {
-        Invoke(nameof(SetRandomTrajectory), 0.5f);
+        Invoke(nameof(SetRandomTrajectory), 1f);
     }
     
-    private void SetRandomTrajectory()
+   
+       private void SetRandomTrajectory()
     {
-        Vector2 force = Vector2.zero;
-        force.x = Random.Range(-1f, 1f);
-        force.y = -1f;
+        Vector2 direction = new Vector2(
+            Random.Range(-1f, 1f),
+            1f
+        ).normalized;
 
-        this.rigidbody2D.AddForce(force.normalized * this.speed);
+        rigidbody2D.linearVelocity = direction * speed;
     }
 }
+
