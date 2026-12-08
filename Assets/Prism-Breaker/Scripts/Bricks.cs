@@ -5,6 +5,7 @@ public class Bricks : MonoBehaviour
     public SpriteRenderer spriteRenderer { get; private set; }
     public Sprite[] states;
     public int health { get; private set; }
+    public int  points = 100;
     public bool unbreakable;
 
     private void Awake()
@@ -14,6 +15,13 @@ public class Bricks : MonoBehaviour
 
     private void Start()
     {
+       ResetBricks();
+    }
+
+    public void ResetBricks()
+    {
+        this.gameObject.SetActive(true);
+
         if (!this.unbreakable)
         {
             this.health = this.states.Length;
@@ -37,7 +45,10 @@ public class Bricks : MonoBehaviour
         else
         {
             this.spriteRenderer.sprite = this.states[this.health - 1];
-        }   
+        } 
+        
+        //FindObjectOfType<GameManager>().Hit(this);
+        FindFirstObjectByType<GameManager>().Hit(this);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

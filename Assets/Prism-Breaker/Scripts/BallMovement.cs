@@ -14,9 +14,16 @@ public class BallMovement : MonoBehaviour
     {
         Invoke(nameof(SetRandomTrajectory), 1f);
     }
-    
-   
-       private void SetRandomTrajectory()
+
+
+    public void ResetBall()
+    {
+        this.transform.position = Vector2.zero;
+        this.rigidbody2D.linearVelocity = Vector2.zero;
+        Invoke(nameof(SetRandomTrajectory), 1f);
+    }
+
+    private void SetRandomTrajectory()
     {
         Vector2 force = Vector2.zero;
         force.x = Random.Range(-1f, 1f);

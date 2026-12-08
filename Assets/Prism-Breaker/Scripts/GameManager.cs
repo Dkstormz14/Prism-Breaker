@@ -3,13 +3,19 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
+    public BallMovement ball { get; private set; }
+    public Paddle paddle { get; private set; }
+    public Bricks[] bricks { get; private set; }
+
+
     public int level = 1;
     public int score = 0;
     public int lives = 3;
 
     private void Awake()
     {
-        DontDestroyOnLoad(this.gameObject); 
+        DontDestroyOnLoad(this.gameObject);
+        SceneManager.sceneLoaded += OnLevelLoaded;
     }
 
     private void Start()
@@ -33,4 +39,46 @@ public class GameManager : MonoBehaviour
         // Loads the next level scene based on the level number
     }
 
+    private void OnLevelLoaded(Scene scene, LoadSceneMode mode)
+    {
+        this.ball = FindFirstObjectByType<BallMovement>();
+        this.paddle = FindFirstObjectByType<Paddle>();
+        this.bricks = FindObjectsOfType<Bricks>();
+    }
+
+    private void ResetLevel()
+    {
+        this.ball.ResetBall();
+        this.paddle.ResetPaddle();
+
+        //for (int i = 0; i < this.bricks.Length; i++)
+        //{
+       //     this.bricks[i].ResetBricks();
+       // }
+    }
+
+    private void GameOver()
+    {
+        //SceneManager.LoadScene("GameOver");
+        NewGame();
+    }
+
+    public void Miss()
+    {
+        this.lives--;
+        if (this.lives > 0)
+        {
+            ResetLevel();
+            // Game over logic
+        }
+        else
+        {
+            GameOver();
+        }
+    }
+
+    public void Hit(Bricks bricks)
+    {
+        this.score += bricks.points;
+    }
 }

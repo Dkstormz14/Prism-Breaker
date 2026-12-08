@@ -15,6 +15,12 @@ public class Paddle : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
     }
 
+    public void ResetPaddle()
+    {
+        this.transform.position = new Vector2(0f, this.transform.position.y);
+        this.rb.linearVelocity = Vector2.zero;
+    }
+
     private void Update()
     {
         direction = Vector2.zero;
