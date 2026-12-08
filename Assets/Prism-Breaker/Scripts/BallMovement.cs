@@ -7,7 +7,7 @@ public class BallMovement : MonoBehaviour
 
     private void Awake()
     {
-        rigidbody2D = GetComponent<Rigidbody2D>();
+        this.rigidbody2D = GetComponent<Rigidbody2D>();
     }
 
     private void Start()
@@ -18,12 +18,11 @@ public class BallMovement : MonoBehaviour
    
        private void SetRandomTrajectory()
     {
-        Vector2 direction = new Vector2(
-            Random.Range(-1f, 1f),
-            1f
-        ).normalized;
+        Vector2 force = Vector2.zero;
+        force.x = Random.Range(-1f, 1f);
+        force.y = -1f;
 
-        rigidbody2D.linearVelocity = direction * speed;
+        this.rigidbody2D.AddForce(force.normalized * this.speed);
     }
 }
 
