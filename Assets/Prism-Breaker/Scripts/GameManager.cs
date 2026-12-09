@@ -41,7 +41,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            SceneManager.LoadScene("Level" + level);
+            SceneManager.LoadScene("Level " + level);
         }
     }
 

@@ -25,18 +25,29 @@ public class Paddle : MonoBehaviour
     {
         direction = Vector2.zero;
 
-        if (Keyboard.current == null)
-            return;
+        // if (Keyboard.current == null)
+        //   return;
 
-        if (Keyboard.current.aKey.isPressed ||
-            Keyboard.current.leftArrowKey.isPressed)
+        //  if (Keyboard.current.aKey.isPressed ||
+        //    Keyboard.current.leftArrowKey.isPressed)
+        //{
+        //  direction = Vector2.left;
+        //}
+        //else if (Keyboard.current.dKey.isPressed ||
+        //        Keyboard.current.rightArrowKey.isPressed)
+        //{
+        //  direction = Vector2.right;
+        //}
+
+        // Touchscreen joystick controls
+        if (Gamepad.current != null)
         {
-            direction = Vector2.left;
-        }
-        else if (Keyboard.current.dKey.isPressed ||
-                 Keyboard.current.rightArrowKey.isPressed)
-        {
-            direction = Vector2.right;
+            Vector2 stickInput = Gamepad.current.leftStick.ReadValue();
+
+            if (Mathf.Abs(stickInput.x) > 0.1f)
+            {
+                direction = new Vector2(stickInput.x, 0f);
+            }
         }
     }
 
