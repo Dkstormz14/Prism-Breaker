@@ -6,7 +6,7 @@ public class GameManager : MonoBehaviour
     public BallMovement ball { get; private set; }
     public Paddle paddle { get; private set; }
     public Bricks[] bricks { get; private set; }
-
+    public GameOverScreen gameOverScreen { get; private set; }
 
     public int level = 1;
     public int score = 0;
@@ -23,11 +23,11 @@ public class GameManager : MonoBehaviour
         NewGame();
     }
 
-    private void NewGame()
+    public void NewGame()
     {
         this.score = 0;
         this.lives = 3;
-
+        Time.timeScale = 1f;
         LoadLevel(1);
     }
 
@@ -50,6 +50,7 @@ public class GameManager : MonoBehaviour
         this.ball = FindFirstObjectByType<BallMovement>();
         this.paddle = FindFirstObjectByType<Paddle>();
         this.bricks = FindObjectsOfType<Bricks>();
+        this.gameOverScreen = FindFirstObjectByType<GameOverScreen>(FindObjectsInactive.Include);
     }
 
     private void ResetLevel()
@@ -65,8 +66,14 @@ public class GameManager : MonoBehaviour
 
     private void GameOver()
     {
-        //SceneManager.LoadScene("GameOver");
-        NewGame();
+        if (gameOverScreen != null)
+        {
+            gameOverScreen.Setup(this.score);
+        }
+        else
+        {
+            NewGame();
+        }
     }
 
     public void Miss()
