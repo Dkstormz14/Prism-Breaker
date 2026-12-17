@@ -72,9 +72,10 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            NewGame();
+            Debug.LogError("Game Over Screen is missing!");
         }
     }
+
 
     public void Miss()
     {

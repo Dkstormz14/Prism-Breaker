@@ -1,5 +1,6 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameOverScreen : MonoBehaviour
 {
@@ -14,6 +15,19 @@ public class GameOverScreen : MonoBehaviour
 
     public void RestartButton()
     {
-        FindFirstObjectByType<GameManager>().NewGame();
+        Time.timeScale = 1f;
+
+        GameManager gameManager = FindFirstObjectByType<GameManager>();
+
+        gameManager.score = 0;
+        gameManager.lives = 3;
+
+        gameManager.LoadLevel(1);
+    }
+
+    public void QuitButton()
+    {
+        Application.Quit();
     }
 }
+
