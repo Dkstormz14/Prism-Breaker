@@ -9,7 +9,7 @@ public class GameOverScreen : MonoBehaviour
     public void Setup(int score)
     {
         gameObject.SetActive(true);
-        pointsText.text = score.ToString() + " Score:  Points";
+        pointsText.text = "Score: " + score + " Points";
         Time.timeScale = 0f;
     }
 

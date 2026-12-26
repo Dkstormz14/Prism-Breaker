@@ -107,6 +107,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bricks
   states:
   - {fileID: -3185777907216620351, guid: 2a197f312acb4bf4ea64b0d8ca9c76ea, type: 3}
+  points: 100
   unbreakable: 0
 --- !u!61 &3514980094263594627
 BoxCollider2D:
